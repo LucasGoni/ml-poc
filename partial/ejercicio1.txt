@@ -1,0 +1,119 @@
+# Ejercicio 1 
+# A partir del archivo de datos sobre hongos, implementar una función que reciba un valor k, 
+# y empleando un algoritmo adecuado cree un árbol de decisión de profundidad no mayor que 3 
+# donde cada nodo interno contenga una pregunta 
+# y cada hoja contenga una predicción del valor de la antepenúltima columna. 
+# Para las preguntas se tendrá en cuenta sólo los datos de las columnas múltiplos de 5 de la tabla 
+# (excluyendo la que se va a predecir). Para testearlo se usarán k filas tomadas al azar, 
+# y para entrenarlo todo el resto de las filas. 
+# No se asumen conocidos el número de filas ni el de columnas, debiendo calcularse. 
+# Luego, implementar un script que determine si las predicciones sobre los casos de testing mencionados 
+# arrojan todos valores iguales entre sí.
+
+import pandas as pd
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.preprocessing import LabelEncoder
+
+
+def crear_arbol(k):
+    # Carga el dataset de hongos desde el archivo CSV
+    df = pd.read_csv("mushrooms1.csv")
+
+    # Calcula la cantidad de filas porque la consigna dice que no se asume conocido ese valor
+    cantidad_filas = len(df)
+    # Calcula la cantidad de columnas porque tampoco se asume conocida
+    cantidad_columnas = len(df.columns)
+    print("Cantidad de filas:", cantidad_filas)
+    print("Cantidad de columnas:", cantidad_columnas)
+
+    # La antepenúltima columna es la tercera contando desde el final.
+    columna_a_predecir = cantidad_columnas - 3
+    print("Columna a predecir:", df.columns[columna_a_predecir])
+
+    # Arma una lista con las columnas que se usarán como preguntas del árbol.
+    columnas_preguntas = []
+
+    # Recorre todas las columnas para quedarnos sólo con las múltiplos de 5 y tampoco usamos la columna que queremos predecir
+    for i in range(cantidad_columnas):
+        if i % 5 == 0 and i != columna_a_predecir:
+            columnas_preguntas.append(i)
+
+    print("Columnas usadas para preguntas:", df.columns[columnas_preguntas].tolist())
+
+    # Hacemos una copia para codificar los datos sin modificar el dataframe original.
+    df_codificado = df.copy()
+
+    # El árbol de sklearn necesita números.
+    # Como el CSV tiene letras, codificamos cada columna y la transformamos en numeros.
+    for columna in df_codificado.columns:
+        encoder = LabelEncoder()
+        df_codificado[columna] = encoder.fit_transform(
+            df_codificado[columna]
+        )
+
+    # X contiene las columnas que el árbol usa para hacer preguntas.
+    X = df_codificado.iloc[:, columnas_preguntas]
+
+    # y contiene la columna que queremos predecir.
+    y = df_codificado.iloc[:, columna_a_predecir]
+
+    # Cre un array con todos los índices de filas
+    indices = np.arange(cantidad_filas)
+
+    # Elege k filas al azar para testing, sin repetir.
+    indices_test = np.random.choice(
+        indices,
+        size=k,
+        replace=False
+    )
+
+    # Arma el conjunto de testing con las filas elegidas
+    X_test = X.iloc[indices_test]
+    y_test = y.iloc[indices_test]
+
+    # Armamos el conjunto de entrenamiento con todas las filas restantes.
+    X_train = X.drop(indices_test)
+    y_train = y.drop(indices_test)
+
+    # Crea el árbol de decisión con max_depth=3 asegura que ninguna rama tenga profundidad mayor que 3
+    arbol = DecisionTreeClassifier(
+        max_depth=3,
+        random_state=1234
+    )
+
+    # Entrena el árbol con los datos de entrenamiento
+    arbol.fit(X_train, y_train)
+
+    # Usa el árbol entrenado para predecir los casos de testing
+    predicciones = arbol.predict(X_test)
+    return arbol, predicciones, y_test
+
+
+def son_todas_iguales(predicciones):
+    # Tomamos la primera predicción como referencia.
+    primera = predicciones[0]
+    # Suponemos que todas son iguales hasta encontrar una distinta.
+    iguales = True
+    # Recorremos las predicciones.
+    for i in range(len(predicciones)):
+        # Si encontramos una predicción distinta de la primera,
+        # entonces no son todas iguales.
+        if predicciones[i] != primera:
+            iguales = False
+    return iguales
+
+
+# Ejecutamos la función con k filas para testing.
+arbol, predicciones, y_test = crear_arbol(50)
+
+print("Predicciones:")
+print(predicciones)
+
+print("Valores reales:")
+print(y_test.values)
+
+resultado = son_todas_iguales(predicciones)
+
+print("¿Todas las predicciones son iguales entre sí?")
+print(resultado)

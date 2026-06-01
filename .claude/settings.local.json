@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Lucas\\\\Desktop\\\\SOFT ENG\\\\ORT\\\\2_2\\\\P3\\\\interpolation\" | ForEach-Object { $_.FullName })"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+### Ejercicio 1 – Radio y diámetro de clusters
+
+**Consigna:**
+Calcular, dado un cluster, su radio y su diámetro.
+
+**Input:**
+
+```python
+[
+    (1.2, 2.3),
+    (4.5, 5.8),
+    (1.1, 2.1),
+    (9.0, 8.5),
+    (2.0, 3.1),
+    (4.8, 6.0),
+    (0.5, 0.8),
+    (8.7, 9.2),
+    (5.1, 5.5),
+    (1.5, 1.9)
+]
+```
+
+**Output:**
+
+```python
+Radio: 5.0
+Diametro: 10.0
+```
+
+---
+
+### Ejercicio 2 – Distancias / Clustering
+
+**Consigna:**
+Suponer que representamos cada cluster de puntos de dos coordenadas numéricas mediante listas (o arrays).
+
+Definir una función que, dado un cluster y dado un punto adicional (con 2 coordenadas), determine cuál punto del cluster es el más cercano.
+
+---
+
+### Ejercicio 3 – KMeans / Clustering
+
+**Consigna:**
+Para los datos de Iris, aplicar un algoritmo de aprendizaje no supervisado, definiendo como número de grupos la tercera parte de un valor razonable, y determinar alguna medida de centralidad de los diámetros obtenidos excluyendo al primero de los grupos.
+
+---
+
+### Ejercicio 4 – KMeans / Clustering
+
+**Consigna:**
+Escribir un script para obtener un clustering a partir del archivo `clientes.csv`, empleando como número de clusters un valor razonable calculado por el script.
+
+El programa debe:
+
+* Graficar los clusters, representando cada uno mediante un ícono distinto.
+* Imprimir la mediana de las edades para cada cluster.
+* Informar el máximo de los radios obtenidos.
+
+No se asume conocido el número de filas del archivo, por lo que el script deberá calcularlo si fuera necesario.
+
+---
+
+### Ejercicio 5 – KMeans
+
+**Consigna:**
+Escribir un script que, para `clientes.csv`:
+
+1. Calcule diversos clusterings utilizando K-Means.
+2. Determine con qué valor de `k` se obtiene el mejor resultado de acuerdo con las inercias.
+3. Grafique el clustering correspondiente a dicho valor de `k`.
+4. Informe cuántos clusters tienen tamaño 2.
+5. Calcule el promedio de puntos por cluster.
+
+---
+
+### Ejercicio 6 – KMeans + Elección de k
+
+**Consigna:**
+Escribir un script que, sobre un conjunto de datos similar al anterior, calcule K-Means con distintos valores de `k` (`n_clusters`) desde un mínimo hasta un máximo.
+
+El objetivo es determinar el mejor valor de `k`, considerando como criterio que sea mínima la varianza entre los diámetros de los clusters obtenidos.
+
+**Input:**
+
+```python
+DataFrame
+```
+
+**Output:**
+
+```python
+KMeans
+```
+
+---
+
+### Ejercicio 7 – KNN
+
+**Consigna 1:**
+Aplicar KNN a una tabla de datos conocida.
+
+**Consigna 2:**
+Modificar la implementación para que:
+
+* Utilice 5 vecinos (`k = 5`).
+* Considere el 25% de los casos para testing.
+* Utilice la distancia de Manhattan como métrica.
+
+**Consigna 3:**
+Reutilizando lo implementado en la medida de lo posible, calcular cuál es la planta más alejada de la primera que aparece en la tabla.

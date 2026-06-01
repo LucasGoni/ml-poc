@@ -1,0 +1,13 @@
+Ejercicio 1
+
+A partir del archivo de datos sobre hongos, exhibir un script que reciba un valor k, y usando un algoritmo adecuado construya un árbol de decisión de profundidad 
+no mayor que 6 donde cada nodo interno contenga una pregunta y cada hoja contenga una predicción del valor de la antepenúltima columna. Para las preguntas se 
+tendrá en cuenta sólo los datos de las columnas múltiplos de 4 de la tabla (excluyendo la que se va a predecir). Para testearlo se usarán k filas tomadas al azar, 
+y para entrenarlo todo el resto de las filas. No se asumen conocidos el número de filas ni el de columnas, debiendo calcularse. Luego, exhibir un script que determine 
+si las predicciones sobre los casos de testing mencionados arrojan todos valores iguales entre sí.
+
+Ejercicio 2
+
+Implementar un script que aplique un algoritmo de aprendizaje no supervisado a partir de clientes.csv, para agruparlos en un número razonable de grupos calculado por 
+el código, que evalúe de algún modo adecuado la dispersión de las cantidades de puntos de todos los grupos obtenidos, y que informe cuál de los grupos contiene el 
+máximo valor de "edades" de toda la tabla (ignorar empates).

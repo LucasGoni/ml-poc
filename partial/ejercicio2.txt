@@ -1,0 +1,69 @@
+# Ejercicio 2 Exhibir un script que aplique un algoritmo de aprendizaje no supervisado 
+# a partir de clientes.csv, para agruparlos en un número razonable de grupos
+# calculado por el código, que evalúe de algún modo adecuado la dispersión 
+# de las cantidades de puntos de todos los grupos obtenidos, 
+# y que informe cuál de los grupos contiene el mínimo valor de "edades" 
+# de toda la tabla (ignorar empates).
+
+import pandas as pd
+import numpy as np
+from sklearn.cluster import KMeans
+
+# Carga el archivo de clientes
+datos = pd.read_csv("clientes.csv")
+# Calcula la cantidad de filas porque no se asume conocida
+filas = datos.shape[0]
+
+# Rule of thumb sqrt(n) como valor razonable para la cantidad de clusters
+k = int(round(np.sqrt(filas)))
+
+# Toma las columnas numéricas para hacer clustering
+X = datos[["edad", "gasto"]]
+
+
+# Crea el modelo KMeans.
+modelo = KMeans(
+    n_clusters=k,
+    random_state=42
+)
+
+
+# Entrena el modelo y obtenemos el cluster asignado a cada cliente
+labels = modelo.fit_predict(X)
+
+# Agrega las etiquetas de cluster al dataframe
+datos["cluster"] = labels
+# Guarda la cantidad de puntos de cada cluster
+tamanios = []
+
+# Recorremos todos los clusters
+for i in range(k):
+    # Filtra los clientes que pertenecen al cluster i 
+    puntos_cluster = datos[datos["cluster"] == i]
+    # Guarda cuántos puntos tiene ese cluster
+    tamanios.append(len(puntos_cluster))
+
+
+# Calcula la varianza de los tamaños para medir si los clusters quedaron parejos entre si 
+varianza_tamanios = np.var(tamanios)
+
+
+# Buscamos el mínimo valor de edad de toda la tabla.
+edad_minima = datos["edad"].min()
+
+
+# Buscamos la primera fila con esa edad mínima.
+# Si hay empates, iloc[0] toma sólo el primero.
+fila_edad_minima = datos[datos["edad"] == edad_minima].iloc[0]
+
+
+# Obtenemos el cluster donde quedó esa persona.
+cluster_edad_minima = fila_edad_minima["cluster"]
+
+
+print("Cantidad de filas:", filas)
+print("Cantidad de clusters:", k)
+print("Tamaños de los clusters:", tamanios)
+print("Varianza de tamaños:", round(varianza_tamanios, 4))
+print("Edad mínima:", edad_minima)
+print("Cluster que contiene la edad mínima:", cluster_edad_minima)
